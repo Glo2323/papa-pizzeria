@@ -5,20 +5,33 @@ import java.math.BigDecimal;
 public abstract class Topping {
 
     private String name;
-    private BigDecimal price;
     private boolean extra;
 
-    public Topping(String name) {
+    //?Creating my topping object
+    public Topping(String name, boolean extra) {
         this.name = name;
-    }
-
-    public Topping(String name, BigDecimal price, boolean extra) {
-        this.name = name;
-        this.price = price;
         this.extra = extra;
     }
 
-    public BigDecimal getPrice() {
-        return price;
+    //*Creating my getters and setters
+    public boolean isExtra() {
+        return extra;
     }
+
+    public void setExtra(boolean extra) {
+        this.extra = extra;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public BigDecimal getPrice() {
+        return null;
+    }
+
 }
