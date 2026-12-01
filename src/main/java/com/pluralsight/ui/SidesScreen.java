@@ -10,12 +10,12 @@ import java.util.Scanner;
 public class SidesScreen {
     private Wings wings;
     private GarlicKnots garlicKnots;
-    private Drinks drinks;
+    private static List<String> drinks;
     private static List<String> sides;
 
     static Scanner sc = new Scanner(System.in);
 
-    public static void addingSides(){
+    public static List<String> addingSides(){
         System.out.println("""
                 Select Side
                 Wings
@@ -50,9 +50,10 @@ public class SidesScreen {
             case "no" -> HomeScreen.startNewOrder();
         }
 
+        return sides;
     }
 
-    public static void addingDrinks(){
+    public static List<String> addingDrinks(){
         System.out.println("""
                 What size drink would you like
                 Small
@@ -71,5 +72,7 @@ public class SidesScreen {
                 Water
         """);
         String drink = sc.nextLine();
+
+        return drinks;
     }
 }

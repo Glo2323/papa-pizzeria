@@ -13,13 +13,9 @@ public class PizzaScreen {
     private static List<String> meats;
         static Scanner sc = new Scanner(System.in);
 
-    public static void order() {
-        try {
+    public static int pizzaSize() {
 
-
-            //*Creating my menu screen so
-            boolean menuRunning = true;
-            while (menuRunning) {
+            //*Creating my menu screen
                 //*asking users for size of pizza
                 System.out.println("""
                         What size Pizza would you like to order?
@@ -28,26 +24,27 @@ public class PizzaScreen {
                         14'""");
                 //*storing users answer
                 int size = sc.nextInt();
-                //*Placeholder
+
+                //?PlaceHolder
                 sc.nextLine();
 
-                //*asking users for type of crust
-                System.out.println("""
+            //?Moving to the next step
+            typeOfCrust();
+
+            return size;
+        }
+
+
+        public static String typeOfCrust() {
+
+            //*asking users for type of crust
+            System.out.println("""
                         What type of crust would you like?
                         Parmesan Stuffed Crust
                         Hand Tossed
                         Thin Crust
                         """);
-                //*storing users answer
-                String type = sc.nextLine();
-
-
-
-
-                menuRunning = false;
-            }
-
-
+            String type = sc.nextLine();
 
             System.out.println("""
                     Would you like to add toppings
@@ -56,14 +53,13 @@ public class PizzaScreen {
                     """);
             String add = sc.nextLine();
             switch (add.toLowerCase()) {
-                case "yes" -> ToppingScreen.addTopping();
+                case "yes" -> ToppingScreen.addSelectedMeat();
                 case "no" -> HomeScreen.startNewOrder();
             }
+            //*storing users answer
+            return type;
 
 
-        } catch (Exception e) {
-            System.out.println("Error!! " + e.getMessage());
-        }
 
         }
 
