@@ -1,6 +1,7 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.models.Meat;
+import com.pluralsight.models.Sides;
 import com.pluralsight.models.Topping;
 
 import java.util.List;
@@ -67,7 +68,7 @@ public class ToppingScreen {
                     No -> take you back to HomeScreen""");
             String menuSwitch = sc.nextLine();
             switch (menuSwitch.toLowerCase()) {
-                case "yes" -> ToppingScreen.addTopping();
+                case "yes" -> SidesScreen.addingSides();
                 case "no" -> HomeScreen.startNewOrder();
             }
 

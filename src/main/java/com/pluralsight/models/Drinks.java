@@ -3,21 +3,21 @@ package com.pluralsight.models;
 import java.math.BigDecimal;
 import java.util.List;
 
-public class Drinks<Flavor> {
-    private List<Flavor> flavors;
+public class Drinks {
+    private String flavors;
     private String size;
 
     //?Creating my Drinks
-    public Drinks(List<Flavor> flavors, String size) {
+    public Drinks(String flavors, String size) {
         this.flavors = flavors;
         this.size = size;
     }
 
-    public List<Flavor> getFlavors() {
+    public String getFlavors() {
         return flavors;
     }
 
-    public void setFlavors(List<Flavor> flavors) {
+    public void setFlavors(String flavors) {
         this.flavors = flavors;
     }
 
