@@ -8,10 +8,9 @@ public class Meat extends Topping{
     private BigDecimal extraPrice;
 
     //?Creating my meat object
-    public Meat(String name, boolean extra, BigDecimal basePrice, BigDecimal extraPrice) {
+    public Meat(String name, boolean extra) {
         super(name, extra);
-        this.basePrice = basePrice;
-        this.extraPrice = extraPrice;
+
     }
 
     //!Creating my method to get the price for the meat

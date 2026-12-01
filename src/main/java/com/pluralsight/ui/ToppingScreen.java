@@ -9,11 +9,11 @@ import java.util.List;
 import java.util.Scanner;
 
 public class ToppingScreen {
-        private static List<String> selectedToppings;
-        private static List<String> selectedMeats;
+        private static List<Topping> selectedToppings;
+        private static List<Meat> selectedMeats;
         static Scanner sc = new Scanner(System.in);
 
-        public static List<String> addSelectedMeat() {
+        public static List<Meat> addSelectedMeat() {
 
             boolean pickingMeat = true;
             while (pickingMeat) {
@@ -32,8 +32,13 @@ public class ToppingScreen {
                 if (meat.equalsIgnoreCase("X")) {
                     pickingMeat = false;
                 }
-                //*adding the meat user picked to their selected meats
-                selectedMeats.add(meat);
+                //*asking the user if they want extra
+                System.out.println("Would you like extra " + meat + "?");
+                String extra = sc.nextLine();
+                if (extra.equalsIgnoreCase("yes")) {
+                    selectedMeats.add(new Meat(meat,true));
+                }
+                selectedMeats.add(new Meat(meat,false));
             }
 
                     //?Moving to the next step
@@ -43,7 +48,7 @@ public class ToppingScreen {
                     return selectedMeats;
         }
 
-        public static List<String> addSelectedToppings() {
+        public static List<Topping> addSelectedToppings() {
             try {
                 boolean pickingToppings = true;
                 while (pickingToppings) {
@@ -67,7 +72,13 @@ public class ToppingScreen {
                     if (topping.equalsIgnoreCase("X")) {
                         pickingToppings = false;
                     }
-                    selectedToppings.add(topping);
+                    //*asking the user if they want extra
+                    System.out.println("Would you like extra " + topping + "?");
+                    String extra = sc.nextLine();
+                    if (extra.equalsIgnoreCase("yes")) {
+                        selectedToppings.add(new Topping(topping,true) );
+                    }
+                    selectedToppings.add(new Topping(topping,false) );
 
 
                 }

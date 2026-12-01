@@ -11,12 +11,15 @@ public class Pizza {
     private List<Meat> meats;
 
     //?creating the pizza object
-    public Pizza(String typeCrust, int size, List<Topping> toppings, BigDecimal price) {
-        this.typeCrust = typeCrust;
+
+    public Pizza(int size, String typeCrust, List<Meat> meats, List<Topping> toppings, BigDecimal price) {
         this.size = size;
+        this.typeCrust = typeCrust;
+        this.meats = meats;
         this.toppings = toppings;
         this.price = price;
     }
+
     //*Getters and setters for my pizza
     public String getTypeCrust() {
         return typeCrust;

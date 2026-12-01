@@ -2,7 +2,7 @@ package com.pluralsight.models;
 
 import java.math.BigDecimal;
 
-public abstract class Topping {
+public class Topping {
 
     private String name;
     private static boolean extra;
