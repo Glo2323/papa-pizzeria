@@ -49,7 +49,11 @@ public class PizzaScreen {
 
 
 
-            System.out.println("Would you like to add Toppings? ");
+            System.out.println("""
+                    Would you like to add toppings
+                    Yes -> takes you to topping menu
+                    no -> take you back to HomeScreen
+                    """);
             String add = sc.nextLine();
             switch (add.toLowerCase()) {
                 case "yes" -> ToppingScreen.addTopping();

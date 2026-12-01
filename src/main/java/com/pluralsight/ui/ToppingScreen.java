@@ -57,6 +57,18 @@ public class ToppingScreen {
                     pickingToppings = false;
                 }
                 selectedToppings.add(topping);
+
+
+            }
+
+            System.out.println("""
+                    Would you like to order any sides
+                    Yes -> takes you to the Sides menu
+                    No -> take you back to HomeScreen""");
+            String menuSwitch = sc.nextLine();
+            switch (menuSwitch.toLowerCase()) {
+                case "yes" -> ToppingScreen.addTopping();
+                case "no" -> HomeScreen.startNewOrder();
             }
 
 
