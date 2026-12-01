@@ -2,20 +2,76 @@ package com.pluralsight.ui;
 
 import com.pluralsight.models.Order;
 
+import java.util.Scanner;
+
 public class HomeScreen {
 
-    private final String shopName = "Papa's Pizzeria";
-    private Order currentOrder;
+    static Scanner sc = new Scanner(System.in);
 
-
-    public void displayWelcome(){
+    //!Creating a method for my homeScreen
+    public static  void displayWelcome() throws InterruptedException {
+        Thread.sleep(500);
         System.out.println("🍕 Welcome to Papa-Pizzeria! 🍕");
+        Thread.sleep(500);
         System.out.println("Home of the freshest pizzas in town.");
+        Thread.sleep(500);
         System.out.println("We're happy to serve you!");
-
+        Thread.sleep(500);
     }
+    //!Creating a method that starts the order
+    public static void startNewOrder(){
+        //? try this and if a error happens catch it for me
+        try {
+            //*Creating my menu screen so
+            boolean menuRunning = true;
+            while (menuRunning) {
 
-    public void startNewOrder(){
+                System.out.println("""
+                        Which would you like to do?:
+                        1) New Order
+                        2) Exit""");
+
+                //*Storing users choice
+                int choice = sc.nextInt();
+
+                //?Making the users choice take them to the menu they choose
+                switch (choice) {
+                    case 1 -> {
+                        break;
+                    }
+
+                    case 2 -> menuRunning = false;
+                }
+
+                //*Prompt user for New Order input
+                System.out.println("""
+                    
+                    ===== New Order =====
+                   
+                    What would you like to do?
+                    1) Add Pizza
+                    2) Add Drink
+                    3) Add Sides
+                    4) Checkout
+                    0) Cancel Order
+                    """);
+
+                //Save users input
+                int section = sc.nextInt();
+
+                while(menuRunning) {
+                    switch (section) {
+                        case 1 -> PizzaScreen.order();
+
+                    }
+                }
+
+            }
+
+        }
+        catch (Exception e) {
+            System.out.println("Error!! " + e.getMessage());
+        }
 
     }
 }

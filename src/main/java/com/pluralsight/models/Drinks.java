@@ -3,7 +3,7 @@ package com.pluralsight.models;
 import java.math.BigDecimal;
 import java.util.List;
 
-public class Drinks {
+public class Drinks<Flavor> {
     private List<Flavor> flavors;
     private String size;
 
@@ -27,5 +27,21 @@ public class Drinks {
 
     public void setSize(String size) {
         this.size = size;
+    }
+
+    public BigDecimal getPrice() {
+        BigDecimal price = new BigDecimal(0);
+        if (size.equalsIgnoreCase("Small")) {
+            price = BigDecimal.valueOf(2.00);
+        }
+        else if (size.equalsIgnoreCase("Medium")) {
+            price = BigDecimal.valueOf(2.50);
+        }
+        else if (size.equalsIgnoreCase("Large")) {
+            price = BigDecimal.valueOf(3.00);
+        }
+
+
+        return price;
     }
 }

@@ -42,8 +42,10 @@ public class Pizza {
         this.toppings = toppings;
     }
 
+    //!Creating a method to get the prices of the pizza
     public BigDecimal getPrice() {
         Meat meatPrice = meats.get(0);
+
         if (size == 10 ){
             price = BigDecimal.valueOf(5.50).add(meatPrice.getBasePrice());
         }
@@ -52,6 +54,9 @@ public class Pizza {
         }
         else if (size == 14 ){
             price = BigDecimal.valueOf(8.50).add(meatPrice.getLargePrice());
+        }
+        else{
+            price = BigDecimal.ZERO;
         }
 
         return price;
