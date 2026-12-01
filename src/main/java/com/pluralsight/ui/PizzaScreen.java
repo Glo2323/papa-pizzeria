@@ -26,28 +26,34 @@ public class PizzaScreen {
                         10'
                         12'
                         14'""");
-                //*setting the pizza size to the users choice
+                //*storing users answer
                 int size = sc.nextInt();
+                //*Placeholder
+                sc.nextLine();
 
-
+                //*asking users for type of crust
                 System.out.println("""
                         What type of crust would you like?
                         Parmesan Stuffed Crust
                         Hand Tossed
                         Thin Crust
                         """);
-
-                String type = sc.next();
-
-                System.out.println("Would you like to add Toppings? ");
-                String add = sc.next();
-                switch (add) {
-                    case "Yes" -> ToppingScreen.addTopping();
-
-                    case "No"-> menuRunning = false;
-                }
+                //*storing users answer
+                String type = sc.nextLine();
 
 
+
+
+                menuRunning = false;
+            }
+
+
+
+            System.out.println("Would you like to add Toppings? ");
+            String add = sc.nextLine();
+            switch (add.toLowerCase()) {
+                case "yes" -> ToppingScreen.addTopping();
+                case "no" -> HomeScreen.startNewOrder();
             }
 
 

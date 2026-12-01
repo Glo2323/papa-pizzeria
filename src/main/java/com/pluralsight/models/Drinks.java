@@ -29,6 +29,7 @@ public class Drinks<Flavor> {
         this.size = size;
     }
 
+    //!Creating a method to get my prices for the drinks
     public BigDecimal getPrice() {
         BigDecimal price = new BigDecimal(0);
         if (size.equalsIgnoreCase("Small")) {

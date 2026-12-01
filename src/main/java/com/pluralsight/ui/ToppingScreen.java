@@ -7,14 +7,15 @@ import java.util.List;
 import java.util.Scanner;
 
 public class ToppingScreen {
-        private List<Topping> selectedToppings;
+        private static List<String> selectedToppings;
         private static List<String> selectedMeats;
         static Scanner sc = new Scanner(System.in);
 
         public static void addTopping() {
 
-            boolean selectingMeat = true;
-            while (selectingMeat) {
+            boolean pickingMeat = true;
+            while (pickingMeat) {
+                //*asking user for his choice of meat
                 System.out.println("""
                         What type of meat would you like?
                         Chicken
@@ -22,58 +23,42 @@ public class ToppingScreen {
                         Steak
                         Sausage
                         Pepperoni
-                        (Please select 1 at a time, Once done selecting type X)""");
+                        (Please select 1 at a time, Once done selecting type X to move on)""");
+                //*storing users choice
                 String meat = sc.nextLine();
+                //*seeing if user is ready to exit the meat menu
                 if (meat.equalsIgnoreCase("X")) {
-                    selectingMeat = false;
+                    pickingMeat = false;
                 }
+                //*adding the meat user picked to there selected meats
                 selectedMeats.add(meat);
-                System.out.println("Would you like extra " + meat + "? (Yes or No)");
-                String extra = sc.nextLine();
-                if (extra.equalsIgnoreCase("Yes")) {
-                    Topping.isExtra(meat);
-                }
-
-
-                System.out.println("""
-                        What type of meat would you like?
-                        Chicken
-                        Bacon
-                        Steak
-                        Sausage
-                        Pepperoni
-                        (Please select 1 at a time, Once done selecting type X)""");
-                String meat2 = sc.nextLine();
-                if (meat2.equalsIgnoreCase("X")) {
-                    selectingMeat = false;
-                }
-                selectedMeats.add(meat2);
-                System.out.println("Would you like extra " + meat2 + "? (Yes or No)");
-                String extra2 = sc.nextLine();
-                if (extra.equalsIgnoreCase("Yes")) {
-                    Topping.isExtra(meat2);
-                }
-
-
-                System.out.println("""
-                        What type of meat would you like?
-                        Chicken
-                        Bacon
-                        Steak
-                        Sausage
-                        Pepperoni
-                        (Please select 1 at a time, Once done selecting type X)""");
-                String meat3 = sc.nextLine();
-                if (meat3.equalsIgnoreCase("X")) {
-                    selectingMeat = false;
-                }
-                selectedMeats.add(meat3);
-                System.out.println("Would you like extra " + meat3 + "? (Yes or No)");
-                String extra3 = sc.nextLine();
-                if (extra.equalsIgnoreCase("Yes")) {
-                    Topping.isExtra(meat3);
-                }
             }
+
+            boolean pickingToppings = true;
+            while (pickingToppings) {
+                //*asking user for his choice of toppings
+                System.out.println("""
+                        What type of topping would you like?
+                         jalapeno peppers
+                         onions
+                         banana peppers
+                         diced tomatoes
+                         black olives
+                         mushrooms
+                         pineapple
+                         green peppers
+                         spinach
+                        (Please select 1 at a time, Once done selecting type X to move on)
+                """);
+                //*storing users choice
+                String topping = sc.nextLine();
+                //*seeing if the users want to exit the topping menu
+                if (topping.equalsIgnoreCase("X")) {
+                    pickingToppings = false;
+                }
+                selectedToppings.add(topping);
+            }
+
 
 
         }
