@@ -3,8 +3,8 @@ package com.pluralsight.models;
 import java.math.BigDecimal;
 
 public class Meat extends Topping{
-    private BigDecimal basePrice = BigDecimal.valueOf(1.00) ;
-    private BigDecimal extraPrice = BigDecimal.valueOf(.05);
+    private  BigDecimal basePrice;
+    private BigDecimal extraPrice;
 
     //?Creating my meat object
     public Meat(String name, boolean extra, BigDecimal basePrice, BigDecimal extraPrice) {
@@ -15,7 +15,8 @@ public class Meat extends Topping{
 
     //!Creating my method to get the price for the meat
     public BigDecimal getBasePrice() {
-
+        basePrice = BigDecimal.valueOf(1.00);
+        extraPrice = BigDecimal.valueOf(.05);
         if (isExtra()){
              basePrice.add(extraPrice);
 
@@ -24,4 +25,33 @@ public class Meat extends Topping{
 
         return basePrice;
     }
+
+    //!Creating my method to get the price for the meat
+    public BigDecimal getMiddlePrice() {
+        basePrice = BigDecimal.valueOf(2.00);
+        extraPrice = BigDecimal.valueOf(1.00);
+        if (isExtra()){
+            basePrice.add(extraPrice);
+
+            return basePrice;
+        }
+
+        return basePrice;
+    }
+
+    //!Creating my method to get the price for the meat
+    public BigDecimal getLargePrice() {
+        basePrice = BigDecimal.valueOf(3.00);
+        extraPrice = BigDecimal.valueOf(1.50);
+        if (isExtra()){
+            basePrice.add(extraPrice);
+
+            return basePrice;
+        }
+
+        return basePrice;
+    }
+
+
+
 }

@@ -8,6 +8,7 @@ public class Pizza {
     private int size;
     private List<Topping> toppings;
     private BigDecimal price;
+    private List<Meat> meats;
 
     //?creating the pizza object
     public Pizza(String typeCrust, int size, List<Topping> toppings, BigDecimal price) {
@@ -42,6 +43,17 @@ public class Pizza {
     }
 
     public BigDecimal getPrice() {
+        Meat meatPrice = meats.get(0);
+        if (size == 10 ){
+            price = BigDecimal.valueOf(5.50).add(meatPrice.getBasePrice());
+        }
+        else if (size == 12 ){
+            price = BigDecimal.valueOf(7.00).add(meatPrice.getMiddlePrice());
+        }
+        else if (size == 14 ){
+            price = BigDecimal.valueOf(8.50).add(meatPrice.getLargePrice());
+        }
+
         return price;
     }
 
