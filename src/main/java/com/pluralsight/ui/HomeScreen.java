@@ -63,6 +63,7 @@ public class HomeScreen {
                     switch (section) {
                         case 1 -> PizzaScreen.order();
 
+
                     }
                 }
 
