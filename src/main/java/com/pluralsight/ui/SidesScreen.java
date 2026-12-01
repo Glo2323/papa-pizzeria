@@ -40,5 +40,36 @@ public class SidesScreen {
         if(side.equals("Garlic Knots")){
             sides.add("Garlic Knots");
         }
+        System.out.println("""
+                    Would you like to order any drinks
+                    Yes -> takes you to the Drink menu
+                    No -> take you back to HomeScreen""");
+        String menuSwitch = sc.nextLine();
+        switch (menuSwitch.toLowerCase()) {
+            case "yes" -> SidesScreen.addingDrinks();
+            case "no" -> HomeScreen.startNewOrder();
+        }
+
+    }
+
+    public static void addingDrinks(){
+        System.out.println("""
+                What size drink would you like
+                Small
+                Middle
+                Large
+                """);
+        String drinkSize = sc.nextLine();
+
+
+        System.out.println("""
+                Select Drinks
+                Coke
+                Sprite
+                Fanta Orange
+                Lemonade
+                Water
+        """);
+        String drink = sc.nextLine();
     }
 }
