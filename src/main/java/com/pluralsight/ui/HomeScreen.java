@@ -1,6 +1,7 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.models.Cheese;
+import com.pluralsight.models.Drinks;
 import com.pluralsight.models.Meat;
 import com.pluralsight.models.Order;
 import com.pluralsight.models.Pizza;
@@ -46,6 +47,20 @@ public class HomeScreen {
         //?Storing the pizza in the order
         order.addPizza(pizza);
         System.out.println("Your pizza has been added to the order!");
+    }
+
+    //!Asking for the drink and storing it in the order
+    public static void addDrink() {
+        //?Asking for the size and flavor
+        String size = SidesScreen.drinkSize();
+        String flavor = SidesScreen.drinkFlavor();
+
+        //?Creating the drink from the answers
+        Drinks drink = new Drinks(flavor, size);
+
+        //?Storing the drink in the order
+        order.addDrink(drink);
+        System.out.println("Your drink has been added to the order!");
     }
 
     //!Creating a method that starts the order
@@ -104,7 +119,7 @@ public class HomeScreen {
 
                 switch (section) {
                     case 1 -> addPizza();
-                    case 2 -> SidesScreen.drinkSize();
+                    case 2 -> addDrink();
                     case 3 -> SidesScreen.addingSides();
                     case 4 -> OrderScreen.makeOrder();
                     case 0 -> menuRunning = false;
