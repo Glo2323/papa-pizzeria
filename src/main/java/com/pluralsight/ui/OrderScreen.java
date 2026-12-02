@@ -1,60 +1,27 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.models.*;
-
-import java.math.BigDecimal;
-import java.util.List;
+import com.pluralsight.models.Order;
+import com.pluralsight.utils.Input;
 
 public class OrderScreen {
-    private Order order;
-    private static BigDecimal total;
-    private boolean confirmed;
 
+    //!Showing the order total and confirming checkout
+    public static void checkout(Order order) {
+        System.out.println("""
+                ===== Checkout =====
+                """);
 
+        //?Showing the total for everything in the order
+        System.out.println("Your total is $" + order.getTotal());
 
-    public static void makeOrder(){
+        //?Asking the user to confirm
+        System.out.println("Would you like to place this order? (yes/no)");
+        String answer = Input.readLine();
 
-        //?initializing each piece of my pizza
-        int size = PizzaScreen.pizzaSize();
-
-        String crust = PizzaScreen.typeOfCrust();
-
-        //?Asking for the cheese and sauce on the pizza screen
-        PizzaScreen.cheese();
-        PizzaScreen.sauce();
-
-        List<Meat> meat = ToppingScreen.addSelectedMeat();
-
-        List<Topping> toppings = ToppingScreen.addSelectedToppings();
-
-        List<String> side = SidesScreen.addingSides();
-
-        String drinkSize = SidesScreen.drinkSize();
-
-        String drinkFlavor = SidesScreen.drinkFlavor();
-
-
-        //?Creating my pizza with the pieces
-        Pizza madePizza = new Pizza(size,crust,meat,toppings,BigDecimal.ZERO);
-        madePizza.setCheese(PizzaScreen.getSelectedCheese());
-        madePizza.setSauce(PizzaScreen.getSelectedSauce());
-
-        System.out.println("Your Pizza " + madePizza + " has been made!");
-        System.out.println("Your side dish" + side + " has been made!");
-        System.out.println("Cost of Pizza " + madePizza.getPrice());
-
-        //?Creating my drink
-        Drinks madeDrink = new Drinks(drinkSize,drinkFlavor);
-        System.out.println("Your Drink " + madeDrink + " has been made!");
-        System.out.println("Cost of Drink " + madeDrink.getPrice());
-
-        total = madePizza.getPrice().add(madeDrink.getPrice());
-
-        System.out.println("Your total is " + total );
-
-
-
-
-
+        if (answer.equalsIgnoreCase("yes")) {
+            System.out.println("Thank you! Your order has been placed. 🍕");
+        } else {
+            System.out.println("No problem. Your order has not been placed.");
+        }
     }
 }
