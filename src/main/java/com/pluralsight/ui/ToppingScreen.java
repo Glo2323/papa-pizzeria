@@ -13,6 +13,7 @@ import java.util.Scanner;
 public class ToppingScreen {
         private static List<Topping> selectedToppings = new ArrayList<>();
         private static List<Meat> selectedMeats = new ArrayList<>();
+        private static Cheese selectedCheese;
         static Scanner sc = new Scanner(System.in);
 
         public static List<Meat> addSelectedMeat() {
@@ -57,11 +58,11 @@ public class ToppingScreen {
         public static Cheese cheese() {
             System.out.println("""
                     What type of cheese would you like?
-                    Mozzarella (free)
+                    Mozzarella
                     Cheddar
                     Parmesan
                     Provolone
-                    """);
+                    (Mozzarella is free)""");
             //*storing users choice
             String cheese = sc.nextLine().trim();
 
@@ -70,9 +71,16 @@ public class ToppingScreen {
             String extra = sc.nextLine();
 
             if (extra.equalsIgnoreCase("yes")) {
-                return new Cheese(cheese, true);
+                selectedCheese = new Cheese(cheese, true);
+            } else {
+                selectedCheese = new Cheese(cheese, false);
             }
-            return new Cheese(cheese, false);
+            return selectedCheese;
+        }
+
+        //*Letting the pizza know which cheese was picked
+        public static Cheese getSelectedCheese() {
+            return selectedCheese;
         }
 
         public static List<Topping> addSelectedToppings() {

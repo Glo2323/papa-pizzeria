@@ -47,6 +47,9 @@ public class PizzaScreen {
                         """);
             String type = sc.nextLine();
 
+            //?Asking what type of cheese they want
+            ToppingScreen.cheese();
+
             System.out.println("""
                     Would you like to add toppings
                     yes -> takes you to topping menu

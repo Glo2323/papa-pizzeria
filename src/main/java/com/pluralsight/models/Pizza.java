@@ -9,6 +9,7 @@ public class Pizza {
     private List<Topping> toppings;
     private BigDecimal price;
     private List<Meat> meats;
+    private Cheese cheese;
 
     //?creating the pizza object
 
@@ -45,20 +46,46 @@ public class Pizza {
         this.toppings = toppings;
     }
 
+    public Cheese getCheese() {
+        return cheese;
+    }
+
+    public void setCheese(Cheese cheese) {
+        this.cheese = cheese;
+    }
+
     //!Creating a method to get the prices of the pizza
     public BigDecimal getPrice() {
-        Meat meatPrice = meats.get(0);
+        BigDecimal meatPrice = BigDecimal.ZERO;
+        if (meats != null && !meats.isEmpty()) {
+            Meat firstMeat = meats.get(0);
+            if (size == 10) {
+                meatPrice = firstMeat.getBasePrice();
+            } else if (size == 12) {
+                meatPrice = firstMeat.getMiddlePrice();
+            } else if (size == 14) {
+                meatPrice = firstMeat.getLargePrice();
+            }
+        }
 
-        if (size == 10 ){
-            price = BigDecimal.valueOf(5.50).add(meatPrice.getBasePrice());
+        BigDecimal cheesePrice = BigDecimal.ZERO;
+        if (cheese != null) {
+            if (size == 10) {
+                cheesePrice = cheese.getBasePrice();
+            } else if (size == 12) {
+                cheesePrice = cheese.getMiddlePrice();
+            } else if (size == 14) {
+                cheesePrice = cheese.getLargePrice();
+            }
         }
-        else if (size == 12 ){
-            price = BigDecimal.valueOf(7.00).add(meatPrice.getMiddlePrice());
-        }
-        else if (size == 14 ){
-            price = BigDecimal.valueOf(8.50).add(meatPrice.getLargePrice());
-        }
-        else{
+
+        if (size == 10) {
+            price = BigDecimal.valueOf(5.50).add(meatPrice).add(cheesePrice);
+        } else if (size == 12) {
+            price = BigDecimal.valueOf(7.00).add(meatPrice).add(cheesePrice);
+        } else if (size == 14) {
+            price = BigDecimal.valueOf(8.50).add(meatPrice).add(cheesePrice);
+        } else {
             price = BigDecimal.ZERO;
         }
 

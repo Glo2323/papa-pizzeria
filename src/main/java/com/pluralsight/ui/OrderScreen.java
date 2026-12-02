@@ -32,6 +32,7 @@ public class OrderScreen {
 
         //?Creating my pizza with the pieces
         Pizza madePizza = new Pizza(size,crust,meat,toppings,BigDecimal.ZERO);
+        madePizza.setCheese(ToppingScreen.getSelectedCheese());
 
         System.out.println("Your Pizza " + madePizza + " has been made!");
         System.out.println("Your side dish" + side + " has been made!");
