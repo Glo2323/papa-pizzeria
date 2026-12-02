@@ -3,13 +3,21 @@ package com.pluralsight.models;
 import java.math.BigDecimal;
 import java.util.List;
 
+//!One pizza in the order
 public class Pizza {
+    //?The crust, like Hand Tossed
     private String typeCrust;
+    //?The size: 10, 12, or 14
     private int size;
+    //?The toppings
     private List<Topping> toppings;
+    //?The price of the pizza
     private BigDecimal price;
+    //?The meats
     private List<Meat> meats;
+    //?The cheese
     private Cheese cheese;
+    //?The sauce
     private Sauce sauce;
 
     //?creating the pizza object
@@ -22,52 +30,62 @@ public class Pizza {
         this.price = price;
     }
 
-    //*Getters and setters for my pizza
+    //*Getting the crust
     public String getTypeCrust() {
         return typeCrust;
     }
 
+    //*Changing the crust
     public void setTypeCrust(String typeCrust) {
         this.typeCrust = typeCrust;
     }
 
+    //*Getting the size
     public int getSize() {
         return size;
     }
 
+    //*Changing the size
     public void setSize(int size) {
         this.size = size;
     }
 
+    //*Getting the toppings
     public List<Topping> getToppings() {
         return toppings;
     }
 
+    //*Changing the toppings
     public void setToppings(List<Topping> toppings) {
         this.toppings = toppings;
     }
 
+    //*Getting the cheese
     public Cheese getCheese() {
         return cheese;
     }
 
+    //*Setting the cheese
     public void setCheese(Cheese cheese) {
         this.cheese = cheese;
     }
 
+    //*Getting the sauce
     public Sauce getSauce() {
         return sauce;
     }
 
+    //*Setting the sauce
     public void setSauce(Sauce sauce) {
         this.sauce = sauce;
     }
 
-    //!Creating a method to get the prices of the pizza
+    //!Works out the price of the pizza
     public BigDecimal getPrice() {
+        //?Start the meat price at zero
         BigDecimal meatPrice = BigDecimal.ZERO;
         if (meats != null) {
-            //?Charging for every meat on the pizza, not just the first one
+            //?Add every meat
             for (Meat meat : meats) {
                 if (size == 10) {
                     meatPrice = meatPrice.add(meat.getBasePrice());
@@ -79,6 +97,7 @@ public class Pizza {
             }
         }
 
+        //?Cheese price, or 0 if there is no cheese
         BigDecimal cheesePrice = BigDecimal.ZERO;
         if (cheese != null) {
             if (size == 10) {
@@ -90,12 +109,13 @@ public class Pizza {
             }
         }
 
-        //*Sauce is free, but we still add its price to keep it like the other toppings
+        //*Sauce is free, so its price is 0
         BigDecimal saucePrice = BigDecimal.ZERO;
         if (sauce != null) {
             saucePrice = sauce.getPrice();
         }
 
+        //?Add up the price for the size
         if (size == 10) {
             price = BigDecimal.valueOf(5.50).add(meatPrice).add(cheesePrice).add(saucePrice);
         } else if (size == 12) {
@@ -103,29 +123,33 @@ public class Pizza {
         } else if (size == 14) {
             price = BigDecimal.valueOf(8.50).add(meatPrice).add(cheesePrice).add(saucePrice);
         } else {
+            //?Unknown size costs nothing
             price = BigDecimal.ZERO;
         }
 
         return price;
     }
 
+    //*Changing the price
     public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
-    //!creating a method that adds toppings to my pizza
+    //!Adds a topping to the pizza
     public void addTopping(Topping topping) {
         toppings.add(topping);
     }
 
-    //*Printing the whole pizza instead of the object address
+    //*Showing the whole pizza in one line
     @Override
     public String toString() {
+        //?Show none if nothing was picked
         String cheeseName = (cheese != null) ? cheese.toString() : "none";
         String sauceName = (sauce != null) ? sauce.toString() : "none";
         String meatList = (meats == null || meats.isEmpty()) ? "none" : meats.toString();
         String toppingList = (toppings == null || toppings.isEmpty()) ? "none" : toppings.toString();
 
+        //?Build the line
         return size + "\" " + typeCrust
                 + " | Cheese: " + cheeseName
                 + " | Sauce: " + sauceName

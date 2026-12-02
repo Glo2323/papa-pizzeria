@@ -1,8 +1,8 @@
 package com.pluralsight.models;
 
+//!A wings side, the flavor the user picked is passed in as the name
 public class Wings extends  Sides {
 
-    private final int countOfWings = 8;
     //?Creating my wings object
     public Wings(String name) {
         super(name);

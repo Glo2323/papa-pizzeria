@@ -2,8 +2,10 @@ package com.pluralsight.models;
 
 import java.math.BigDecimal;
 
+//!A sauce for the pizza, sauce is always free
 public class Sauce extends  Topping {
 
+    //?True when the sauce is part of the pizza
     private boolean included;
 
     //?Creating my sauce object
@@ -12,10 +14,12 @@ public class Sauce extends  Topping {
         this.included = included;
     }
 
+    //*Checking if the sauce is included on the pizza
     public boolean isIncluded() {
         return included;
     }
 
+    //*Changing whether the sauce is included on the pizza
     public void setIncluded(boolean included) {
         this.included = included;
     }

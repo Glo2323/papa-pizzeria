@@ -1,7 +1,9 @@
 package com.pluralsight.models;
 
+//!A regular topping that can be included on the pizza or added as extra
 public class RegularTopping extends Topping {
 
+    //?True when the topping comes included with the pizza
     private boolean included;
 
     //?Creating my Regular topping object
@@ -10,10 +12,12 @@ public class RegularTopping extends Topping {
         this.included = included;
     }
 
+    //*Checking if the topping is included with the pizza
     public boolean isIncluded() {
         return included;
     }
 
+    //*Changing whether the topping is included with the pizza
     public void setIncluded(boolean included) {
         this.included = included;
     }

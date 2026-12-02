@@ -2,29 +2,30 @@ package com.pluralsight.utils;
 
 import java.util.Scanner;
 
+//!Shared input helpers, every screen reads through here
 public class Input {
-    //?One shared Scanner so every screen reads from the same place
+    //?One Scanner for the whole app
     private static final Scanner sc = new Scanner(System.in);
 
-    //*Reading a full line of text from the user
+    //*Reading a line of text
     public static String readLine() {
         return sc.nextLine();
     }
 
-    //*Reading a whole number and clearing the leftover newline
+    //*Reading a whole number
     public static int readInt() {
         int number = sc.nextInt();
         sc.nextLine();
         return number;
     }
 
-    //*Reading a yes/no answer, true means yes
+    //*Reading yes or no, true means yes
     public static boolean readYesNo() {
         String answer = sc.nextLine().trim();
         return answer.equalsIgnoreCase("yes") || answer.equalsIgnoreCase("y");
     }
 
-    //*Reading a menu number and asking again until it is in range
+    //!Reads a menu number and asks again if it is not in range
     public static int readChoice(int min, int max) {
         while (true) {
             String answer = sc.nextLine().trim();
@@ -40,7 +41,7 @@ public class Input {
         }
     }
 
-    //*Showing a numbered menu like 1) Chicken, 2) Bacon
+    //!Shows a numbered menu
     public static void printMenu(String title, String... options) {
         System.out.println(title);
         for (int i = 0; i < options.length; i++) {

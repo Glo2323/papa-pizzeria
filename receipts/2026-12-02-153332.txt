@@ -1,0 +1,13 @@
+Papa Pizzeria Receipt
+2026-12-02 15:33:32
+
+Pizzas:
+  10" Hand Tossed | Cheese: Mozzarella | Sauce: Marinara | Meats: [chicken (extra)] | Toppings: [] | $6.55
+Drinks:
+  Medium coke | $2.50
+Sides (free):
+  BBQ
+
+Total: $9.05
+
+Thank you for ordering from Papa Pizzeria!
