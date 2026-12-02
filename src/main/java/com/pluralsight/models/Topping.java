@@ -34,4 +34,13 @@ public class Topping {
         return null;
     }
 
+    //*Printing the topping name instead of the object address
+    @Override
+    public String toString() {
+        if (extra) {
+            return name + " (extra)";
+        }
+        return name;
+    }
+
 }

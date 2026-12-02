@@ -17,4 +17,10 @@ public class Sides {
     public void setName(String name) {
         this.name = name;
     }
+
+    //*Printing the side name instead of the object address
+    @Override
+    public String toString() {
+        return name;
+    }
 }

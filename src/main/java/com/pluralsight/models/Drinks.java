@@ -29,6 +29,12 @@ public class Drinks {
         this.size = size;
     }
 
+    //*Printing the drink size and flavor instead of the object address
+    @Override
+    public String toString() {
+        return size + " " + flavors;
+    }
+
     //!Creating a method to get my prices for the drinks
     public BigDecimal getPrice() {
         BigDecimal price = new BigDecimal(0);
