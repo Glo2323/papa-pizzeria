@@ -5,16 +5,16 @@ import java.math.BigDecimal;
 public class Topping {
 
     private String name;
-    private static boolean extra;
+    private boolean extra;
 
     //?Creating my topping object
     public Topping(String name, boolean extra) {
         this.name = name;
-        Topping.extra = extra;
+        this.extra = extra;
     }
 
     //*Creating my getters and setters
-    public static boolean isExtra(String meat) {
+    public boolean isExtra() {
         return extra;
     }
 
