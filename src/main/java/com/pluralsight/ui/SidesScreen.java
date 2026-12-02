@@ -41,15 +41,6 @@ public class SidesScreen {
         if(side.equals("garlic knots")){
             sides.add("Garlic Knots");
         }
-        System.out.println("""
-                    Would you like to order any drinks
-                    Yes -> takes you to the Drink menu
-                    No -> take you back to HomeScreen""");
-        String menuSwitch = sc.nextLine().toLowerCase().trim();
-        switch (menuSwitch.toLowerCase()) {
-            case "yes" -> SidesScreen.drinkSize();
-            case "no" -> HomeScreen.menuScreen();
-        }
 
         return sides;
     }
