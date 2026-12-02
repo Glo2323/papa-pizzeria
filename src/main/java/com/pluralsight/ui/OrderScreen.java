@@ -8,11 +8,17 @@ public class OrderScreen {
     //!Showing the order total and confirming checkout
     public static void checkout(Order order) {
         System.out.println("""
-                ===== Checkout =====
+                ===== Your Order =====
                 """);
 
+        //?Showing everything in the order
+        for (String line : order.getDetails()) {
+            System.out.println(line);
+        }
+
         //?Showing the total for everything in the order
-        System.out.println("Your total is $" + order.getTotal());
+        System.out.println();
+        System.out.println("Your total is $" + String.format("%.2f", order.getTotal()));
 
         //?Asking the user to confirm
         System.out.println("Would you like to place this order? (yes/no)");

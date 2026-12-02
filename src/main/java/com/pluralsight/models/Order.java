@@ -2,6 +2,7 @@ package com.pluralsight.models;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Order {
@@ -44,6 +45,40 @@ public class Order {
 
     }
 
+    //*Building the lines that describe everything in the order
+    public List<String> getDetails() {
+        List<String> details = new ArrayList<>();
+
+        details.add("Pizzas:");
+        if (pizzas.isEmpty()) {
+            details.add("  none");
+        } else {
+            for (Pizza pizza : pizzas) {
+                details.add("  " + pizza);
+            }
+        }
+
+        details.add("Drinks:");
+        if (drinks.isEmpty()) {
+            details.add("  none");
+        } else {
+            for (Drinks drink : drinks) {
+                details.add("  " + drink + " | $" + String.format("%.2f", drink.getPrice()));
+            }
+        }
+
+        details.add("Sides (free):");
+        if (sides.isEmpty()) {
+            details.add("  none");
+        } else {
+            for (Sides side : sides) {
+                details.add("  " + side);
+            }
+        }
+
+        return details;
+    }
+
     public BigDecimal getTotal() {
         total = BigDecimal.ZERO;
 
@@ -57,7 +92,6 @@ public class Order {
             total = total.add(drink.getPrice());
         }
 
-        //?Sides do not have a price method yet, so they are not added here
 
         return total.setScale(2, RoundingMode.HALF_UP);
     }

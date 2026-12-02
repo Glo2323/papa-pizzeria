@@ -118,4 +118,20 @@ public class Pizza {
         toppings.add(topping);
     }
 
+    //*Printing the whole pizza instead of the object address
+    @Override
+    public String toString() {
+        String cheeseName = (cheese != null) ? cheese.toString() : "none";
+        String sauceName = (sauce != null) ? sauce.toString() : "none";
+        String meatList = (meats == null || meats.isEmpty()) ? "none" : meats.toString();
+        String toppingList = (toppings == null || toppings.isEmpty()) ? "none" : toppings.toString();
+
+        return size + "\" " + typeCrust
+                + " | Cheese: " + cheeseName
+                + " | Sauce: " + sauceName
+                + " | Meats: " + meatList
+                + " | Toppings: " + toppingList
+                + " | $" + String.format("%.2f", getPrice());
+    }
+
 }
