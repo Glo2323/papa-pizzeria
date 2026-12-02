@@ -100,7 +100,10 @@ public class HomeScreen {
 
                 //?Making the users choice take them to the menu they choose
                 switch (choice) {
-                    case 1 -> menuScreen();
+                    case 1 -> {
+                        order.clear();
+                        menuScreen();
+                    }
                     case 2 -> menuRunning = false;
                     default -> System.out.println("Please choose 1 or 2.");
                 }

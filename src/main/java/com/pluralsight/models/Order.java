@@ -45,6 +45,14 @@ public class Order {
 
     }
 
+    //!Emptying the order so a new one can start
+    public void clear() {
+        pizzas.clear();
+        drinks.clear();
+        sides.clear();
+        total = BigDecimal.ZERO;
+    }
+
     //*Building the lines that describe everything in the order
     public List<String> getDetails() {
         List<String> details = new ArrayList<>();
