@@ -1,9 +1,21 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.models.Cheese;
+import com.pluralsight.models.Meat;
 import com.pluralsight.models.Order;
+import com.pluralsight.models.Pizza;
+import com.pluralsight.models.Sauce;
+import com.pluralsight.models.Topping;
 import com.pluralsight.utils.Input;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
 public class HomeScreen {
+
+    //?Keeping the order while the user adds pizzas, drinks, and sides
+    private static Order order = new Order(new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), BigDecimal.ZERO);
 
     //!Creating a method for my homeScreen
     public static  void displayWelcome() throws InterruptedException {
@@ -15,6 +27,27 @@ public class HomeScreen {
         System.out.println("We're happy to serve you!");
         Thread.sleep(500);
     }
+
+    //!Asking all the pizza questions and storing the pizza in the order
+    public static void addPizza() {
+        //?Asking for each piece of the pizza
+        int size = PizzaScreen.pizzaSize();
+        String crust = PizzaScreen.typeOfCrust();
+        Cheese cheese = PizzaScreen.cheese();
+        Sauce sauce = PizzaScreen.sauce();
+        List<Meat> meats = ToppingScreen.addSelectedMeat();
+        List<Topping> toppings = ToppingScreen.addSelectedToppings();
+
+        //?Creating the pizza from the answers
+        Pizza pizza = new Pizza(size, crust, meats, toppings, BigDecimal.ZERO);
+        pizza.setCheese(cheese);
+        pizza.setSauce(sauce);
+
+        //?Storing the pizza in the order
+        order.addPizza(pizza);
+        System.out.println("Your pizza has been added to the order!");
+    }
+
     //!Creating a method that starts the order
     public static void startNewOrder(){
         //? try this and if any errors happens catch it for me
@@ -70,7 +103,7 @@ public class HomeScreen {
                 int section = Input.readInt();
 
                 switch (section) {
-                    case 1 -> PizzaScreen.pizzaSize();
+                    case 1 -> addPizza();
                     case 2 -> SidesScreen.drinkSize();
                     case 3 -> SidesScreen.addingSides();
                     case 4 -> OrderScreen.makeOrder();
