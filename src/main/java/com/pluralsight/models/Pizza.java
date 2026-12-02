@@ -66,14 +66,16 @@ public class Pizza {
     //!Creating a method to get the prices of the pizza
     public BigDecimal getPrice() {
         BigDecimal meatPrice = BigDecimal.ZERO;
-        if (meats != null && !meats.isEmpty()) {
-            Meat firstMeat = meats.get(0);
-            if (size == 10) {
-                meatPrice = firstMeat.getBasePrice();
-            } else if (size == 12) {
-                meatPrice = firstMeat.getMiddlePrice();
-            } else if (size == 14) {
-                meatPrice = firstMeat.getLargePrice();
+        if (meats != null) {
+            //?Charging for every meat on the pizza, not just the first one
+            for (Meat meat : meats) {
+                if (size == 10) {
+                    meatPrice = meatPrice.add(meat.getBasePrice());
+                } else if (size == 12) {
+                    meatPrice = meatPrice.add(meat.getMiddlePrice());
+                } else if (size == 14) {
+                    meatPrice = meatPrice.add(meat.getLargePrice());
+                }
             }
         }
 
