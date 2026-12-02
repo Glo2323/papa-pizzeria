@@ -1,6 +1,7 @@
 package com.pluralsight.models;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 
 public class Order {
@@ -17,6 +18,19 @@ public class Order {
         this.total = total;
     }
 
+    //*Getters for everything in the order
+    public List<Pizza> getPizzas() {
+        return pizzas;
+    }
+
+    public List<Drinks> getDrinks() {
+        return drinks;
+    }
+
+    public List<Sides> getSides() {
+        return sides;
+    }
+
     public void addPizza(Pizza pizza){
         pizzas.add(pizza);
     }
@@ -29,13 +43,23 @@ public class Order {
         sides.add(side);
 
     }
+
     public BigDecimal getTotal() {
-        Pizza p = pizzas.get(0);
-        total = total.setScale(2, BigDecimal.ROUND_HALF_UP);
-        total = p.getPrice();
+        total = BigDecimal.ZERO;
 
+        //?Adding up the price of every pizza
+        for (Pizza pizza : pizzas) {
+            total = total.add(pizza.getPrice());
+        }
 
-        return total;
+        //?Adding up the price of every drink
+        for (Drinks drink : drinks) {
+            total = total.add(drink.getPrice());
+        }
+
+        //?Sides do not have a price method yet, so they are not added here
+
+        return total.setScale(2, RoundingMode.HALF_UP);
     }
 
 }
