@@ -144,7 +144,12 @@ public class HomeScreen {
                     case 1 -> addPizza();
                     case 2 -> addDrink();
                     case 3 -> addSides();
-                    case 4 -> OrderScreen.checkout(order);
+                    case 4 -> {
+                        if (OrderScreen.checkout(order)) {
+                            order.clear();
+                            menuRunning = false;
+                        }
+                    }
                     case 0 -> menuRunning = false;
                     default -> System.out.println("Please choose 0, 1, 2, 3, or 4.");
                 }

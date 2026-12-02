@@ -6,7 +6,7 @@ import com.pluralsight.models.Wings;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
+import com.pluralsight.utils.Input;
 
 public class SidesScreen {
     private Wings wings;
@@ -14,7 +14,6 @@ public class SidesScreen {
     private static List<Drinks> drinks = new ArrayList<>();
     private static List<String> sides = new ArrayList<>();
 
-    static Scanner sc = new Scanner(System.in);
 
     public static List<String> addingSides(){
         System.out.println("""
@@ -23,7 +22,7 @@ public class SidesScreen {
                 Garlic Knots
                 """);
 
-        String side = sc.nextLine().toLowerCase();
+        String side = Input.readLine().toLowerCase();
 
         if(side.equals("wings")){
             System.out.println("""
@@ -33,7 +32,7 @@ public class SidesScreen {
                     Garlic Parmesan Wings
                     Hot Honey Wings
                     """);
-            String wingFlavor= sc.nextLine();
+            String wingFlavor= Input.readLine();
 
             sides.add(wingFlavor);
 
@@ -52,7 +51,7 @@ public class SidesScreen {
                 Medium
                 Large
                 """);
-        String drinkSize = sc.nextLine();
+        String drinkSize = Input.readLine();
 
         return drinkSize;
     }
@@ -67,7 +66,7 @@ public class SidesScreen {
                 Lemonade
                 Water
         """);
-        String drink = sc.nextLine();
+        String drink = Input.readLine();
 
         return drink;
     }

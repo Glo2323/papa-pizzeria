@@ -8,7 +8,7 @@ import com.pluralsight.models.Topping;
 
 import java.util.List;
 import java.util.Locale;
-import java.util.Scanner;
+import com.pluralsight.utils.Input;
 
 public class PizzaScreen {
     private static List<Pizza> pizzas;
@@ -16,7 +16,6 @@ public class PizzaScreen {
     private static List<String> meats;
     private static Cheese selectedCheese;
     private static Sauce selectedSauce;
-        static Scanner sc = new Scanner(System.in);
 
     public static int pizzaSize() {
 
@@ -28,10 +27,7 @@ public class PizzaScreen {
                         12'
                         14'""");
                 //*storing users answer
-                int size = sc.nextInt();
-
-                //?PlaceHolder
-                sc.nextLine();
+                int size = Input.readInt();
 
             return size;
         }
@@ -46,7 +42,7 @@ public class PizzaScreen {
                         Hand Tossed
                         Thin Crust
                         """);
-            String type = sc.nextLine();
+            String type = Input.readLine();
 
             //*storing users answer
             return type;
@@ -65,11 +61,11 @@ public class PizzaScreen {
                     Provolone
                     (Mozzarella is free)""");
             //*storing users choice
-            String cheese = sc.nextLine().trim();
+            String cheese = Input.readLine().trim();
 
             //*asking the user if they want extra
             System.out.println("Would you like extra " + cheese + "?");
-            String extra = sc.nextLine();
+            String extra = Input.readLine();
 
             if (extra.equalsIgnoreCase("yes")) {
                 selectedCheese = new Cheese(cheese, true);
@@ -95,7 +91,7 @@ public class PizzaScreen {
                     Garlic Parmesan
                     (Sauce is free)""");
             //*storing users choice
-            String sauce = sc.nextLine().trim();
+            String sauce = Input.readLine().trim();
 
             selectedSauce = new Sauce(sauce, false, true);
             return selectedSauce;

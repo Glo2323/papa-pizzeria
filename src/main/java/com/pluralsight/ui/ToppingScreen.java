@@ -7,12 +7,11 @@ import com.pluralsight.models.Topping;
 import javax.print.DocFlavor;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
+import com.pluralsight.utils.Input;
 
 public class ToppingScreen {
         private static List<Topping> selectedToppings = new ArrayList<>();
         private static List<Meat> selectedMeats = new ArrayList<>();
-        static Scanner sc = new Scanner(System.in);
 
         public static List<Meat> addSelectedMeat() {
 
@@ -28,7 +27,7 @@ public class ToppingScreen {
                         Pepperoni
                         (Please select 1 at a time, Once done selecting type X to move on)""");
                 //*storing users choice
-                String meat = sc.nextLine().toLowerCase();
+                String meat = Input.readLine().toLowerCase();
                 //*seeing if user is ready to exit the meat menu
                 if (meat.equalsIgnoreCase("x")) {
                     pickingMeat = false;
@@ -36,7 +35,7 @@ public class ToppingScreen {
                 }else {
                     //*asking the user if they want extra
                     System.out.println("Would you like extra " + meat + "?");
-                    String extra = sc.nextLine();
+                    String extra = Input.readLine();
                     if (extra.equalsIgnoreCase("yes")) {
                         selectedMeats.add(new Meat(meat, true));
                     } else {
@@ -67,7 +66,7 @@ public class ToppingScreen {
                 (Please select 1 at a time, Once done selecting type X to move on)
                 """);
                     //*storing users choice
-                    String topping = sc.nextLine();
+                    String topping = Input.readLine();
                     //*seeing if the users want to exit the topping menu
                     if (topping.equalsIgnoreCase("X")) {
                         pickingToppings = false;
@@ -75,7 +74,7 @@ public class ToppingScreen {
 
                         //*asking the user if they want extra
                         System.out.println("Would you like extra " + topping + "?");
-                        String extra = sc.nextLine();
+                        String extra = Input.readLine();
                         if (extra.equalsIgnoreCase("yes")) {
                             selectedToppings.add(new Topping(topping, true));
                         } else {
