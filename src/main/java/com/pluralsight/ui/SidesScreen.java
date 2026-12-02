@@ -4,14 +4,15 @@ import com.pluralsight.models.Drinks;
 import com.pluralsight.models.GarlicKnots;
 import com.pluralsight.models.Wings;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class SidesScreen {
     private Wings wings;
     private GarlicKnots garlicKnots;
-    private static List<String> drinks;
-    private static List<String> sides;
+    private static List<String> drinks = new ArrayList<>();
+    private static List<String> sides = new ArrayList<>();
 
     static Scanner sc = new Scanner(System.in);
 
@@ -22,9 +23,9 @@ public class SidesScreen {
                 Garlic Knots
                 """);
 
-        String side = sc.nextLine();
+        String side = sc.nextLine().toLowerCase();
 
-        if(side.equals("Wings")){
+        if(side.equals("wings")){
             System.out.println("""
                     Flavor of Wings:
                     Buffalo Wings
@@ -37,14 +38,14 @@ public class SidesScreen {
             sides.add(wingFlavor);
 
         }
-        if(side.equals("Garlic Knots")){
+        if(side.equals("garlic knots")){
             sides.add("Garlic Knots");
         }
         System.out.println("""
                     Would you like to order any drinks
                     Yes -> takes you to the Drink menu
                     No -> take you back to HomeScreen""");
-        String menuSwitch = sc.nextLine();
+        String menuSwitch = sc.nextLine().toLowerCase().trim();
         switch (menuSwitch.toLowerCase()) {
             case "yes" -> SidesScreen.addingDrinks();
             case "no" -> HomeScreen.startNewOrder();
@@ -72,6 +73,8 @@ public class SidesScreen {
                 Water
         """);
         String drink = sc.nextLine();
+
+        HomeScreen.menuScreen();
 
         return drinks;
     }

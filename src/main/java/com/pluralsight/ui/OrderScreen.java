@@ -15,7 +15,7 @@ public class OrderScreen {
 
 
 
-    public void makeOrder(){
+    public static void makeOrder(){
 
         //?initializing each piece of my pizza
         int size = PizzaScreen.pizzaSize();

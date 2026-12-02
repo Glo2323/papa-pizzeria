@@ -5,12 +5,13 @@ import com.pluralsight.models.Sides;
 import com.pluralsight.models.Topping;
 
 import javax.print.DocFlavor;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class ToppingScreen {
-        private static List<Topping> selectedToppings;
-        private static List<Meat> selectedMeats;
+        private static List<Topping> selectedToppings = new ArrayList<>();
+        private static List<Meat> selectedMeats = new ArrayList<>();
         static Scanner sc = new Scanner(System.in);
 
         public static List<Meat> addSelectedMeat() {
@@ -27,18 +28,21 @@ public class ToppingScreen {
                         Pepperoni
                         (Please select 1 at a time, Once done selecting type X to move on)""");
                 //*storing users choice
-                String meat = sc.nextLine();
+                String meat = sc.nextLine().toLowerCase();
                 //*seeing if user is ready to exit the meat menu
-                if (meat.equalsIgnoreCase("X")) {
+                if (meat.equalsIgnoreCase("x")) {
                     pickingMeat = false;
+
+                }else {
+                    //*asking the user if they want extra
+                    System.out.println("Would you like extra " + meat + "?");
+                    String extra = sc.nextLine();
+                    if (extra.equalsIgnoreCase("yes")) {
+                        selectedMeats.add(new Meat(meat, true));
+                    } else {
+                        selectedMeats.add(new Meat(meat, false));
+                    }
                 }
-                //*asking the user if they want extra
-                System.out.println("Would you like extra " + meat + "?");
-                String extra = sc.nextLine();
-                if (extra.equalsIgnoreCase("yes")) {
-                    selectedMeats.add(new Meat(meat,true));
-                }
-                selectedMeats.add(new Meat(meat,false));
             }
 
                     //?Moving to the next step
@@ -54,31 +58,34 @@ public class ToppingScreen {
                 while (pickingToppings) {
                     //*asking user for his choice of toppings
                     System.out.println("""
-                        What type of topping would you like?
-                         jalapeno peppers
-                         onions
-                         banana peppers
-                         diced tomatoes
-                         black olives
-                         mushrooms
-                         pineapple
-                         green peppers
-                         spinach
-                        (Please select 1 at a time, Once done selecting type X to move on)
+                What type of topping would you like?
+                jalapeno peppers
+                onions
+                banana peppers
+                diced tomatoes
+                black olives
+                mushrooms
+                pineapple
+                green peppers
+                spinach
+                (Please select 1 at a time, Once done selecting type X to move on)
                 """);
                     //*storing users choice
                     String topping = sc.nextLine();
                     //*seeing if the users want to exit the topping menu
                     if (topping.equalsIgnoreCase("X")) {
                         pickingToppings = false;
+                    }else {
+
+                        //*asking the user if they want extra
+                        System.out.println("Would you like extra " + topping + "?");
+                        String extra = sc.nextLine();
+                        if (extra.equalsIgnoreCase("yes")) {
+                            selectedToppings.add(new Topping(topping, true));
+                        } else {
+                            selectedToppings.add(new Topping(topping, false));
+                        }
                     }
-                    //*asking the user if they want extra
-                    System.out.println("Would you like extra " + topping + "?");
-                    String extra = sc.nextLine();
-                    if (extra.equalsIgnoreCase("yes")) {
-                        selectedToppings.add(new Topping(topping,true) );
-                    }
-                    selectedToppings.add(new Topping(topping,false) );
 
 
                 }
@@ -87,7 +94,7 @@ public class ToppingScreen {
                     Would you like to order any sides
                     Yes -> takes you to the Sides menu
                     No -> take you back to HomeScreen""");
-                String menuSwitch = sc.nextLine();
+                String menuSwitch = sc.nextLine().toLowerCase();
                 switch (menuSwitch.toLowerCase()) {
                     case "yes" -> SidesScreen.addingSides();
                     case "no" -> HomeScreen.startNewOrder();

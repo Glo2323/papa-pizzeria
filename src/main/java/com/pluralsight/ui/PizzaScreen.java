@@ -5,6 +5,7 @@ import com.pluralsight.models.Pizza;
 import com.pluralsight.models.Topping;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class PizzaScreen {
@@ -48,11 +49,11 @@ public class PizzaScreen {
 
             System.out.println("""
                     Would you like to add toppings
-                    Yes -> takes you to topping menu
+                    yes -> takes you to topping menu
                     no -> take you back to HomeScreen
                     """);
-            String add = sc.nextLine();
-            switch (add.toLowerCase()) {
+            String add = sc.nextLine().toLowerCase().trim();
+            switch (add) {
                 case "yes" -> ToppingScreen.addSelectedMeat();
                 case "no" -> HomeScreen.startNewOrder();
             }

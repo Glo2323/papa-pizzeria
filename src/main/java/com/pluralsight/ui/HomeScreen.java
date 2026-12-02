@@ -20,7 +20,7 @@ public class HomeScreen {
     }
     //!Creating a method that starts the order
     public static void startNewOrder(){
-        //? try this and if a error happens catch it for me
+        //? try this and if any errors happens catch it for me
         try {
             //*Creating my menu screen so
             boolean menuRunning = true;
@@ -36,12 +36,24 @@ public class HomeScreen {
 
                 //?Making the users choice take them to the menu they choose
                 switch (choice) {
-                    case 1 -> {
-                        break;
-                    }
-
+                    case 1 -> menuScreen();
                     case 2 -> menuRunning = false;
                 }
+
+            }
+
+        }
+        catch (Exception e) {
+            System.out.println("Error!! " + e.getMessage());
+        }
+
+    }
+
+
+    public  static void menuScreen() {
+        try {
+            boolean menuRunning = true;
+            while (menuRunning) {
 
                 //*Prompt user for New Order input
                 System.out.println("""
@@ -64,19 +76,18 @@ public class HomeScreen {
                         case 1 -> PizzaScreen.pizzaSize();
                         case 2 -> SidesScreen.addingDrinks();
                         case 3 -> SidesScreen.addingSides();
-
-                        case 5 -> menuRunning = false;
+                        case 4 -> OrderScreen.makeOrder();
+                        case 0 -> menuRunning = false;
 
 
                     }
                 }
 
+
             }
 
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             System.out.println("Error!! " + e.getMessage());
         }
-
     }
 }
