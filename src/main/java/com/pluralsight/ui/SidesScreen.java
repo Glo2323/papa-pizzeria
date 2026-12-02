@@ -54,8 +54,6 @@ public class SidesScreen {
                 """);
         String drinkSize = sc.nextLine();
 
-        drinkFlavor();
-
         return drinkSize;
     }
 
@@ -70,8 +68,6 @@ public class SidesScreen {
                 Water
         """);
         String drink = sc.nextLine();
-
-        HomeScreen.menuScreen();
 
         return drink;
     }
