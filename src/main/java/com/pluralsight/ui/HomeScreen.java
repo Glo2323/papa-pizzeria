@@ -96,7 +96,7 @@ public class HomeScreen {
                         2) Exit""");
 
                 //*Storing users choice
-                int choice = Input.readInt();
+                int choice = Input.readChoice(1, 2);
 
                 //?Making the users choice take them to the menu they choose
                 switch (choice) {
@@ -105,7 +105,6 @@ public class HomeScreen {
                         menuScreen();
                     }
                     case 2 -> menuRunning = false;
-                    default -> System.out.println("Please choose 1 or 2.");
                 }
 
             }
@@ -138,7 +137,7 @@ public class HomeScreen {
                     """);
 
                 //?Save users input
-                int section = Input.readInt();
+                int section = Input.readChoice(0, 4);
 
                 switch (section) {
                     case 1 -> addPizza();

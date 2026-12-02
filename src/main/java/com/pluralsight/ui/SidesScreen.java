@@ -1,73 +1,41 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.models.Drinks;
-import com.pluralsight.models.GarlicKnots;
-import com.pluralsight.models.Wings;
+import com.pluralsight.utils.Input;
 
 import java.util.ArrayList;
 import java.util.List;
-import com.pluralsight.utils.Input;
 
 public class SidesScreen {
-    private Wings wings;
-    private GarlicKnots garlicKnots;
-    private static List<Drinks> drinks = new ArrayList<>();
-    private static List<String> sides = new ArrayList<>();
+    private static final String[] WING_FLAVORS = {"Buffalo Wings", "BBQ Wings", "Garlic Parmesan Wings", "Hot Honey Wings"};
+    private static final String[] DRINK_SIZES = {"Small", "Medium", "Large"};
+    private static final String[] DRINK_FLAVORS = {"Coke", "Sprite", "Fanta Orange", "Lemonade", "Water"};
 
+    public static List<String> addingSides() {
+        List<String> sides = new ArrayList<>();
 
-    public static List<String> addingSides(){
-        System.out.println("""
-                Select Side
-                Wings
-                Garlic Knots
-                """);
+        Input.printMenu("Select a side:", "Wings", "Garlic Knots");
+        int side = Input.readChoice(1, 2);
 
-        String side = Input.readLine().toLowerCase();
-
-        if(side.equals("wings")){
-            System.out.println("""
-                    Flavor of Wings:
-                    Buffalo Wings
-                    BBQ Wings
-                    Garlic Parmesan Wings
-                    Hot Honey Wings
-                    """);
-            String wingFlavor= Input.readLine();
-
-            sides.add(wingFlavor);
-
-        }
-        if(side.equals("garlic knots")){
+        if (side == 1) {
+            Input.printMenu("Flavor of wings:", WING_FLAVORS);
+            int flavor = Input.readChoice(1, WING_FLAVORS.length);
+            sides.add(WING_FLAVORS[flavor - 1]);
+        } else {
             sides.add("Garlic Knots");
         }
 
         return sides;
     }
 
-    public static String drinkSize(){
-        System.out.println("""
-                What size drink would you like
-                Small
-                Medium
-                Large
-                """);
-        String drinkSize = Input.readLine();
-
-        return drinkSize;
+    public static String drinkSize() {
+        Input.printMenu("What size drink would you like?", DRINK_SIZES);
+        int choice = Input.readChoice(1, DRINK_SIZES.length);
+        return DRINK_SIZES[choice - 1];
     }
 
-    public static String drinkFlavor(){
-
-        System.out.println("""
-                Select Drink Flavor:
-                Coke
-                Sprite
-                Fanta Orange
-                Lemonade
-                Water
-        """);
-        String drink = Input.readLine();
-
-        return drink;
+    public static String drinkFlavor() {
+        Input.printMenu("Select a drink flavor:", DRINK_FLAVORS);
+        int choice = Input.readChoice(1, DRINK_FLAVORS.length);
+        return DRINK_FLAVORS[choice - 1];
     }
 }

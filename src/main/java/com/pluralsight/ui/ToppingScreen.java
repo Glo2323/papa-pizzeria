@@ -1,95 +1,58 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.models.Meat;
-import com.pluralsight.models.Sides;
 import com.pluralsight.models.Topping;
-
-import javax.print.DocFlavor;
-import java.util.ArrayList;
-import java.util.List;
 import com.pluralsight.utils.Input;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ToppingScreen {
-        private static List<Topping> selectedToppings = new ArrayList<>();
-        private static List<Meat> selectedMeats = new ArrayList<>();
+    private static final String[] MEATS = {"Chicken", "Bacon", "Steak", "Sausage", "Pepperoni"};
+    private static final String[] TOPPINGS = {"Jalapeno Peppers", "Onions", "Banana Peppers", "Diced Tomatoes",
+            "Black Olives", "Mushrooms", "Pineapple", "Green Peppers", "Spinach"};
 
-        public static List<Meat> addSelectedMeat() {
+    public static List<Meat> addSelectedMeat() {
+        List<Meat> selectedMeats = new ArrayList<>();
 
-            boolean pickingMeat = true;
-            while (pickingMeat) {
-                //*asking user for his choice of meat
-                System.out.println("""
-                        What type of meat would you like?
-                        Chicken
-                        Bacon
-                        Steak
-                        Sausage
-                        Pepperoni
-                        (Please select 1 at a time, Once done selecting type X to move on)""");
-                //*storing users choice
-                String meat = Input.readLine().toLowerCase();
-                //*seeing if user is ready to exit the meat menu
-                if (meat.equalsIgnoreCase("x")) {
-                    pickingMeat = false;
+        boolean pickingMeat = true;
+        while (pickingMeat) {
+            Input.printMenu("What type of meat would you like? (Pick one at a time)", MEATS);
+            System.out.println("0) Done");
+            int choice = Input.readChoice(0, MEATS.length);
 
-                }else {
-                    //*asking the user if they want extra
-                    System.out.println("Would you like extra " + meat + "?");
-                    String extra = Input.readLine();
-                    if (extra.equalsIgnoreCase("yes")) {
-                        selectedMeats.add(new Meat(meat, true));
-                    } else {
-                        selectedMeats.add(new Meat(meat, false));
-                    }
-                }
+            if (choice == 0) {
+                pickingMeat = false;
+            } else {
+                String meat = MEATS[choice - 1];
+                System.out.println("Would you like extra " + meat + "? (yes/no)");
+                String extra = Input.readLine();
+                selectedMeats.add(new Meat(meat, extra.equalsIgnoreCase("yes")));
             }
-
-                    return selectedMeats;
         }
 
-        public static List<Topping> addSelectedToppings() {
-            try {
-                boolean pickingToppings = true;
-                while (pickingToppings) {
-                    //*asking user for his choice of toppings
-                    System.out.println("""
-                What type of topping would you like?
-                jalapeno peppers
-                onions
-                banana peppers
-                diced tomatoes
-                black olives
-                mushrooms
-                pineapple
-                green peppers
-                spinach
-                (Please select 1 at a time, Once done selecting type X to move on)
-                """);
-                    //*storing users choice
-                    String topping = Input.readLine();
-                    //*seeing if the users want to exit the topping menu
-                    if (topping.equalsIgnoreCase("X")) {
-                        pickingToppings = false;
-                    }else {
-
-                        //*asking the user if they want extra
-                        System.out.println("Would you like extra " + topping + "?");
-                        String extra = Input.readLine();
-                        if (extra.equalsIgnoreCase("yes")) {
-                            selectedToppings.add(new Topping(topping, true));
-                        } else {
-                            selectedToppings.add(new Topping(topping, false));
-                        }
-                    }
-
-
-                }
-
-            } catch (Exception e) {
-                System.out.println("Error!! " + e.getMessage());
-            }
-
-            return selectedToppings;
-        }
-
+        return selectedMeats;
     }
+
+    public static List<Topping> addSelectedToppings() {
+        List<Topping> selectedToppings = new ArrayList<>();
+
+        boolean pickingToppings = true;
+        while (pickingToppings) {
+            Input.printMenu("What topping would you like? (Pick one at a time)", TOPPINGS);
+            System.out.println("0) Done");
+            int choice = Input.readChoice(0, TOPPINGS.length);
+
+            if (choice == 0) {
+                pickingToppings = false;
+            } else {
+                String topping = TOPPINGS[choice - 1];
+                System.out.println("Would you like extra " + topping + "? (yes/no)");
+                String extra = Input.readLine();
+                selectedToppings.add(new Topping(topping, extra.equalsIgnoreCase("yes")));
+            }
+        }
+
+        return selectedToppings;
+    }
+}
