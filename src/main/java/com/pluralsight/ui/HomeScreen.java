@@ -35,6 +35,7 @@ public class HomeScreen {
                 switch (choice) {
                     case 1 -> menuScreen();
                     case 2 -> menuRunning = false;
+                    default -> System.out.println("Please choose 1 or 2.");
                 }
 
             }
@@ -74,6 +75,7 @@ public class HomeScreen {
                     case 3 -> SidesScreen.addingSides();
                     case 4 -> OrderScreen.makeOrder();
                     case 0 -> menuRunning = false;
+                    default -> System.out.println("Please choose 0, 1, 2, 3, or 4.");
                 }
 
 
