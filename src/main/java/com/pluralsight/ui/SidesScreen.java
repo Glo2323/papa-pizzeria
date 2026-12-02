@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class SidesScreen {
     private Wings wings;
     private GarlicKnots garlicKnots;
-    private static List<String> drinks = new ArrayList<>();
+    private static List<Drinks> drinks = new ArrayList<>();
     private static List<String> sides = new ArrayList<>();
 
     static Scanner sc = new Scanner(System.in);
@@ -47,14 +47,14 @@ public class SidesScreen {
                     No -> take you back to HomeScreen""");
         String menuSwitch = sc.nextLine().toLowerCase().trim();
         switch (menuSwitch.toLowerCase()) {
-            case "yes" -> SidesScreen.addingDrinks();
-            case "no" -> HomeScreen.startNewOrder();
+            case "yes" -> SidesScreen.drinkSize();
+            case "no" -> HomeScreen.menuScreen();
         }
 
         return sides;
     }
 
-    public static List<String> addingDrinks(){
+    public static String drinkSize(){
         System.out.println("""
                 What size drink would you like
                 Small
@@ -63,9 +63,15 @@ public class SidesScreen {
                 """);
         String drinkSize = sc.nextLine();
 
+        drinkFlavor();
+
+        return drinkSize;
+    }
+
+    public static String drinkFlavor(){
 
         System.out.println("""
-                Select Drinks
+                Select Drink Flavor:
                 Coke
                 Sprite
                 Fanta Orange
@@ -76,6 +82,6 @@ public class SidesScreen {
 
         HomeScreen.menuScreen();
 
-        return drinks;
+        return drink;
     }
 }

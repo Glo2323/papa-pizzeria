@@ -1,5 +1,6 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.models.Cheese;
 import com.pluralsight.models.Meat;
 import com.pluralsight.models.Sides;
 import com.pluralsight.models.Topping;
@@ -52,6 +53,28 @@ public class ToppingScreen {
                     return selectedMeats;
         }
 
+        //*Asking the user what type of cheese they want
+        public static Cheese cheese() {
+            System.out.println("""
+                    What type of cheese would you like?
+                    Mozzarella (free)
+                    Cheddar
+                    Parmesan
+                    Provolone
+                    """);
+            //*storing users choice
+            String cheese = sc.nextLine().trim();
+
+            //*asking the user if they want extra
+            System.out.println("Would you like extra " + cheese + "?");
+            String extra = sc.nextLine();
+
+            if (extra.equalsIgnoreCase("yes")) {
+                return new Cheese(cheese, true);
+            }
+            return new Cheese(cheese, false);
+        }
+
         public static List<Topping> addSelectedToppings() {
             try {
                 boolean pickingToppings = true;
@@ -97,7 +120,7 @@ public class ToppingScreen {
                 String menuSwitch = sc.nextLine().toLowerCase();
                 switch (menuSwitch.toLowerCase()) {
                     case "yes" -> SidesScreen.addingSides();
-                    case "no" -> HomeScreen.startNewOrder();
+                    case "no" -> HomeScreen.menuScreen();
                 }
 
 
@@ -109,4 +132,4 @@ public class ToppingScreen {
             return selectedToppings;
         }
 
-}
+    }

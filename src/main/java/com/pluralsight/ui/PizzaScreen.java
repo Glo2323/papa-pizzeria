@@ -55,7 +55,7 @@ public class PizzaScreen {
             String add = sc.nextLine().toLowerCase().trim();
             switch (add) {
                 case "yes" -> ToppingScreen.addSelectedMeat();
-                case "no" -> HomeScreen.startNewOrder();
+                case "no" -> HomeScreen.menuScreen();
             }
             //*storing users answer
             return type;
@@ -65,5 +65,3 @@ public class PizzaScreen {
         }
 
     }
-
-

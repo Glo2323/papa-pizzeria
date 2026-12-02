@@ -74,7 +74,7 @@ public class HomeScreen {
                 while(menuRunning) {
                     switch (section) {
                         case 1 -> PizzaScreen.pizzaSize();
-                        case 2 -> SidesScreen.addingDrinks();
+                        case 2 -> SidesScreen.drinkSize();
                         case 3 -> SidesScreen.addingSides();
                         case 4 -> OrderScreen.makeOrder();
                         case 0 -> menuRunning = false;

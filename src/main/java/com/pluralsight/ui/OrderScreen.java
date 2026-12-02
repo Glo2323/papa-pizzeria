@@ -1,16 +1,13 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.models.Meat;
-import com.pluralsight.models.Order;
-import com.pluralsight.models.Pizza;
-import com.pluralsight.models.Topping;
+import com.pluralsight.models.*;
 
 import java.math.BigDecimal;
 import java.util.List;
 
 public class OrderScreen {
     private Order order;
-    private BigDecimal total;
+    private static BigDecimal total;
     private boolean confirmed;
 
 
@@ -28,11 +25,26 @@ public class OrderScreen {
 
         List<String> side = SidesScreen.addingSides();
 
-        List<String> drink = SidesScreen.addingDrinks();
+        String drinkSize = SidesScreen.drinkSize();
+
+        String drinkFlavor = SidesScreen.drinkFlavor();
+
 
         //?Creating my pizza with the pieces
         Pizza madePizza = new Pizza(size,crust,meat,toppings,BigDecimal.ZERO);
 
+        System.out.println("Your Pizza " + madePizza + " has been made!");
+        System.out.println("Your side dish" + side + " has been made!");
+        System.out.println("Cost of Pizza " + madePizza.getPrice());
+
+        //?Creating my drink
+        Drinks madeDrink = new Drinks(drinkSize,drinkFlavor);
+        System.out.println("Your Drink " + madeDrink + " has been made!");
+        System.out.println("Cost of Drink " + madeDrink.getPrice());
+
+        total = madePizza.getPrice().add(madeDrink.getPrice());
+
+        System.out.println("Your total is " + total );
 
 
 
