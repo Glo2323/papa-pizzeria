@@ -20,4 +20,10 @@ public class Sauce extends  Topping {
         this.included = included;
     }
 
+    //!Sauce is not charged, so the price is always zero
+    @Override
+    public BigDecimal getPrice() {
+        return BigDecimal.ZERO;
+    }
+
 }

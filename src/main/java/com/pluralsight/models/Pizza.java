@@ -10,6 +10,7 @@ public class Pizza {
     private BigDecimal price;
     private List<Meat> meats;
     private Cheese cheese;
+    private Sauce sauce;
 
     //?creating the pizza object
 
@@ -54,6 +55,14 @@ public class Pizza {
         this.cheese = cheese;
     }
 
+    public Sauce getSauce() {
+        return sauce;
+    }
+
+    public void setSauce(Sauce sauce) {
+        this.sauce = sauce;
+    }
+
     //!Creating a method to get the prices of the pizza
     public BigDecimal getPrice() {
         BigDecimal meatPrice = BigDecimal.ZERO;
@@ -79,12 +88,18 @@ public class Pizza {
             }
         }
 
+        //*Sauce is free, but we still add its price to keep it like the other toppings
+        BigDecimal saucePrice = BigDecimal.ZERO;
+        if (sauce != null) {
+            saucePrice = sauce.getPrice();
+        }
+
         if (size == 10) {
-            price = BigDecimal.valueOf(5.50).add(meatPrice).add(cheesePrice);
+            price = BigDecimal.valueOf(5.50).add(meatPrice).add(cheesePrice).add(saucePrice);
         } else if (size == 12) {
-            price = BigDecimal.valueOf(7.00).add(meatPrice).add(cheesePrice);
+            price = BigDecimal.valueOf(7.00).add(meatPrice).add(cheesePrice).add(saucePrice);
         } else if (size == 14) {
-            price = BigDecimal.valueOf(8.50).add(meatPrice).add(cheesePrice);
+            price = BigDecimal.valueOf(8.50).add(meatPrice).add(cheesePrice).add(saucePrice);
         } else {
             price = BigDecimal.ZERO;
         }
