@@ -1,7 +1,9 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.models.Cheese;
 import com.pluralsight.models.Meat;
 import com.pluralsight.models.Pizza;
+import com.pluralsight.models.Sauce;
 import com.pluralsight.models.Topping;
 
 import java.util.List;
@@ -12,6 +14,8 @@ public class PizzaScreen {
     private static List<Pizza> pizzas;
     private static List<Topping> toppings;
     private static List<String> meats;
+    private static Cheese selectedCheese;
+    private static Sauce selectedSauce;
         static Scanner sc = new Scanner(System.in);
 
     public static int pizzaSize() {
@@ -29,9 +33,6 @@ public class PizzaScreen {
                 //?PlaceHolder
                 sc.nextLine();
 
-            //?Moving to the next step
-            typeOfCrust();
-
             return size;
         }
 
@@ -47,27 +48,62 @@ public class PizzaScreen {
                         """);
             String type = sc.nextLine();
 
-            //?Asking what type of cheese they want
-            ToppingScreen.cheese();
-
-            //?Asking what type of sauce they want
-            ToppingScreen.sauce();
-
-            System.out.println("""
-                    Would you like to add toppings
-                    yes -> takes you to topping menu
-                    no -> take you back to HomeScreen
-                    """);
-            String add = sc.nextLine().toLowerCase().trim();
-            switch (add) {
-                case "yes" -> ToppingScreen.addSelectedMeat();
-                case "no" -> HomeScreen.menuScreen();
-            }
             //*storing users answer
             return type;
 
 
 
+        }
+
+        //*Asking the user what type of cheese they want
+        public static Cheese cheese() {
+            System.out.println("""
+                    What type of cheese would you like?
+                    Mozzarella
+                    Cheddar
+                    Parmesan
+                    Provolone
+                    (Mozzarella is free)""");
+            //*storing users choice
+            String cheese = sc.nextLine().trim();
+
+            //*asking the user if they want extra
+            System.out.println("Would you like extra " + cheese + "?");
+            String extra = sc.nextLine();
+
+            if (extra.equalsIgnoreCase("yes")) {
+                selectedCheese = new Cheese(cheese, true);
+            } else {
+                selectedCheese = new Cheese(cheese, false);
+            }
+            return selectedCheese;
+        }
+
+        //*Letting the pizza know which cheese was picked
+        public static Cheese getSelectedCheese() {
+            return selectedCheese;
+        }
+
+        //*Asking the user what type of sauce they want
+        public static Sauce sauce() {
+            System.out.println("""
+                    What type of sauce would you like?
+                    Marinara
+                    Alfredo
+                    BBQ
+                    Buffalo
+                    Garlic Parmesan
+                    (Sauce is free)""");
+            //*storing users choice
+            String sauce = sc.nextLine().trim();
+
+            selectedSauce = new Sauce(sauce, false, true);
+            return selectedSauce;
+        }
+
+        //*Letting the pizza know which sauce was picked
+        public static Sauce getSelectedSauce() {
+            return selectedSauce;
         }
 
     }

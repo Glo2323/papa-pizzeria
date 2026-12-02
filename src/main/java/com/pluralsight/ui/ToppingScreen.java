@@ -1,8 +1,6 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.models.Cheese;
 import com.pluralsight.models.Meat;
-import com.pluralsight.models.Sauce;
 import com.pluralsight.models.Sides;
 import com.pluralsight.models.Topping;
 
@@ -14,8 +12,6 @@ import java.util.Scanner;
 public class ToppingScreen {
         private static List<Topping> selectedToppings = new ArrayList<>();
         private static List<Meat> selectedMeats = new ArrayList<>();
-        private static Cheese selectedCheese;
-        private static Sauce selectedSauce;
         static Scanner sc = new Scanner(System.in);
 
         public static List<Meat> addSelectedMeat() {
@@ -54,57 +50,6 @@ public class ToppingScreen {
 
 
                     return selectedMeats;
-        }
-
-        //*Asking the user what type of cheese they want
-        public static Cheese cheese() {
-            System.out.println("""
-                    What type of cheese would you like?
-                    Mozzarella
-                    Cheddar
-                    Parmesan
-                    Provolone
-                    (Mozzarella is free)""");
-            //*storing users choice
-            String cheese = sc.nextLine().trim();
-
-            //*asking the user if they want extra
-            System.out.println("Would you like extra " + cheese + "?");
-            String extra = sc.nextLine();
-
-            if (extra.equalsIgnoreCase("yes")) {
-                selectedCheese = new Cheese(cheese, true);
-            } else {
-                selectedCheese = new Cheese(cheese, false);
-            }
-            return selectedCheese;
-        }
-
-        //*Letting the pizza know which cheese was picked
-        public static Cheese getSelectedCheese() {
-            return selectedCheese;
-        }
-
-        //*Asking the user what type of sauce they want
-        public static Sauce sauce() {
-            System.out.println("""
-                    What type of sauce would you like?
-                    Marinara
-                    Alfredo
-                    BBQ
-                    Buffalo
-                    Garlic Parmesan
-                    (Sauce is free)""");
-            //*storing users choice
-            String sauce = sc.nextLine().trim();
-
-            selectedSauce = new Sauce(sauce, false, true);
-            return selectedSauce;
-        }
-
-        //*Letting the pizza know which sauce was picked
-        public static Sauce getSelectedSauce() {
-            return selectedSauce;
         }
 
         public static List<Topping> addSelectedToppings() {

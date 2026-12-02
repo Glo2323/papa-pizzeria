@@ -19,6 +19,10 @@ public class OrderScreen {
 
         String crust = PizzaScreen.typeOfCrust();
 
+        //?Asking for the cheese and sauce on the pizza screen
+        PizzaScreen.cheese();
+        PizzaScreen.sauce();
+
         List<Meat> meat = ToppingScreen.addSelectedMeat();
 
         List<Topping> toppings = ToppingScreen.addSelectedToppings();
@@ -32,8 +36,8 @@ public class OrderScreen {
 
         //?Creating my pizza with the pieces
         Pizza madePizza = new Pizza(size,crust,meat,toppings,BigDecimal.ZERO);
-        madePizza.setCheese(ToppingScreen.getSelectedCheese());
-        madePizza.setSauce(ToppingScreen.getSelectedSauce());
+        madePizza.setCheese(PizzaScreen.getSelectedCheese());
+        madePizza.setSauce(PizzaScreen.getSelectedSauce());
 
         System.out.println("Your Pizza " + madePizza + " has been made!");
         System.out.println("Your side dish" + side + " has been made!");
