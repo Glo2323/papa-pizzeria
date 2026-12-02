@@ -48,6 +48,8 @@ public class HomeScreen {
         //?Storing the pizza in the order
         order.addPizza(pizza);
         System.out.println("Your pizza has been added to the order!");
+        System.out.println("Pizza price: $" + String.format("%.2f", pizza.getPrice()));
+        System.out.println("Order total so far: $" + String.format("%.2f", order.getTotal()));
     }
 
     //!Asking for the drink and storing it in the order
