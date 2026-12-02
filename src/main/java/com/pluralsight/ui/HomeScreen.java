@@ -1,12 +1,9 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.models.Order;
-
-import java.util.Scanner;
+import com.pluralsight.utils.Input;
 
 public class HomeScreen {
-
-    static Scanner sc = new Scanner(System.in);
 
     //!Creating a method for my homeScreen
     public static  void displayWelcome() throws InterruptedException {
@@ -32,7 +29,7 @@ public class HomeScreen {
                         2) Exit""");
 
                 //*Storing users choice
-                int choice = sc.nextInt();
+                int choice = Input.readInt();
 
                 //?Making the users choice take them to the menu they choose
                 switch (choice) {
@@ -69,7 +66,7 @@ public class HomeScreen {
                     """);
 
                 //?Save users input
-                int section = sc.nextInt();
+                int section = Input.readInt();
 
                 switch (section) {
                     case 1 -> PizzaScreen.pizzaSize();
