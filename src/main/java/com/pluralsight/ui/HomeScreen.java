@@ -64,6 +64,8 @@ public class HomeScreen {
         //?Storing the drink in the order
         order.addDrink(drink);
         System.out.println("Your drink has been added to the order!");
+        System.out.println("Drink price: $" + String.format("%.2f", drink.getPrice()));
+        System.out.println("Order total so far: $" + String.format("%.2f", order.getTotal()));
     }
 
     //!Asking for the sides and storing them in the order
@@ -76,6 +78,8 @@ public class HomeScreen {
             order.addSide(new Sides(side));
         }
         System.out.println("Your side has been added to the order!");
+        System.out.println("Sides are free, so your total did not change.");
+        System.out.println("Order total so far: $" + String.format("%.2f", order.getTotal()));
     }
 
     //!Creating a method that starts the order
@@ -117,6 +121,7 @@ public class HomeScreen {
             while (menuRunning) {
 
                 //*Prompt user for New Order input
+                System.out.println("Current total: $" + String.format("%.2f", order.getTotal()));
                 System.out.println("""
                     
                     ===== New Order =====
