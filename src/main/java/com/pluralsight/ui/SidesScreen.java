@@ -49,7 +49,7 @@ public class SidesScreen {
         System.out.println("""
                 What size drink would you like
                 Small
-                Middle
+                Medium
                 Large
                 """);
         String drinkSize = sc.nextLine();
