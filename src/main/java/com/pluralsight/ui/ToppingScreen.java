@@ -45,10 +45,6 @@ public class ToppingScreen {
                 }
             }
 
-                    //?Moving to the next step
-                    addSelectedToppings();
-
-
                     return selectedMeats;
         }
 
@@ -89,18 +85,6 @@ public class ToppingScreen {
 
 
                 }
-
-                System.out.println("""
-                    Would you like to order any sides
-                    Yes -> takes you to the Sides menu
-                    No -> take you back to HomeScreen""");
-                String menuSwitch = sc.nextLine().toLowerCase();
-                switch (menuSwitch.toLowerCase()) {
-                    case "yes" -> SidesScreen.addingSides();
-                    case "no" -> HomeScreen.menuScreen();
-                }
-
-
 
             } catch (Exception e) {
                 System.out.println("Error!! " + e.getMessage());
