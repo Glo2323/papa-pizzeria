@@ -20,7 +20,7 @@ public class SidesScreen {
         List<String> sides = new ArrayList<>();
 
         //*Show the sides and get the choice
-        Input.printMenu("Select a side:", "Wings", "Garlic Knots");
+        Input.printMenu("Select a side:", "Wings 🍗", "Garlic Knots 🥖");
         int side = Input.readChoice(1, 2);
 
         if (side == 1) {

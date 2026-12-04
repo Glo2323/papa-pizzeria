@@ -15,8 +15,7 @@ public class CustomizeScreen {
         boolean customizing = true;
         while (customizing) {
             //*Show the customize menu and get the choice
-            Input.printMenu("What would you like to change?", "Add a meat", "Add a topping", "Remove a meat", "Remove a topping");
-            System.out.println("0) Done");
+            Input.printMenuWithZero("What would you like to change?", "Done", "Add a meat", "Add a topping", "Remove a meat", "Remove a topping");
             int choice = Input.readChoice(0, 4);
 
             //?Run the choice
@@ -71,8 +70,7 @@ public class CustomizeScreen {
         }
 
         //*Show the meats and get the choice
-        Input.printMenu("Which meat would you like to remove?", names);
-        System.out.println("0) Cancel");
+        Input.printMenuWithZero("Which meat would you like to remove?", "Cancel", names);
         int choice = Input.readChoice(0, names.length);
 
         //?Remove the chosen meat
@@ -98,8 +96,7 @@ public class CustomizeScreen {
         }
 
         //*Show the toppings and get the choice
-        Input.printMenu("Which topping would you like to remove?", names);
-        System.out.println("0) Cancel");
+        Input.printMenuWithZero("Which topping would you like to remove?", "Cancel", names);
         int choice = Input.readChoice(0, names.length);
 
         //?Remove the chosen topping

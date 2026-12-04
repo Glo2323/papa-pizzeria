@@ -1,5 +1,7 @@
 package com.pluralsight.utils;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 //!Shared input helpers, every screen reads through here
@@ -41,11 +43,44 @@ public class Input {
         }
     }
 
-    //!Shows a numbered menu
+    //!Shows a numbered menu in a box
     public static void printMenu(String title, String... options) {
-        System.out.println(title);
+        printMenuWithZero(title, null, options);
+    }
+
+    //!Shows a numbered menu in a box, with a 0 choice at the bottom
+    public static void printMenuWithZero(String title, String zeroLabel, String... options) {
+        //?The lines inside the box, starting with the title
+        List<String> lines = new ArrayList<>();
+        lines.add(title);
         for (int i = 0; i < options.length; i++) {
-            System.out.println((i + 1) + ") " + options[i]);
+            lines.add((i + 1) + ") " + options[i]);
         }
+        //?Adding the 0 choice if there is one
+        if (zeroLabel != null) {
+            lines.add("0) " + zeroLabel);
+        }
+        printBox(lines.toArray(new String[0]));
+    }
+
+    //!Draws a box around the lines
+    public static void printBox(String... lines) {
+        //?Find the longest line so the box fits it
+        int width = 0;
+        for (String line : lines) {
+            width = Math.max(width, line.length());
+        }
+
+        //?Top border, then each line, then the bottom border
+        String border = "═".repeat(width + 2);
+        System.out.println(Colors.YELLOW + "╔" + border + "╗" + Colors.RESET);
+        //?The first line is the title in yellow, the rest are options in white
+        for (int i = 0; i < lines.length; i++) {
+            String textColor = (i == 0) ? Colors.YELLOW : Colors.WHITE;
+            String line = lines[i];
+            System.out.println(Colors.YELLOW + "║ " + textColor + line + " ".repeat(width - line.length())
+                    + Colors.YELLOW + " ║" + Colors.RESET);
+        }
+        System.out.println(Colors.YELLOW + "╚" + border + "╝" + Colors.RESET);
     }
 }

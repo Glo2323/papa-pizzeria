@@ -23,8 +23,7 @@ public class ToppingScreen {
         boolean pickingMeat = true;
         while (pickingMeat) {
             //*Show the meats and get the choice
-            Input.printMenu("What type of meat would you like? (Pick one at a time)", MEATS);
-            System.out.println("0) Done");
+            Input.printMenuWithZero("What type of meat would you like? (Pick one at a time)", "Done", MEATS);
             int choice = Input.readChoice(0, MEATS.length);
 
             if (choice == 0) {
@@ -50,8 +49,7 @@ public class ToppingScreen {
         boolean pickingToppings = true;
         while (pickingToppings) {
             //*Show the toppings and get the choice
-            Input.printMenu("What topping would you like? (Pick one at a time)", TOPPINGS);
-            System.out.println("0) Done");
+            Input.printMenuWithZero("What topping would you like? (Pick one at a time)", "Done", TOPPINGS);
             int choice = Input.readChoice(0, TOPPINGS.length);
 
             if (choice == 0) {

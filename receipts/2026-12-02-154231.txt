@@ -1,0 +1,13 @@
+Papa Pizzeria Receipt
+2026-12-02 15:42:31
+
+Pizzas:
+  10" Parmesan Stuffed Crust | Cheese: Mozzarella (extra) | Sauce: Marinara | Meats: [Chicken, Bacon (extra)] | Toppings: none | $7.60
+Drinks:
+  Medium Fanta Orange | $2.50
+Sides (free):
+  BBQ Wings
+
+Total: $10.10
+
+Thank you for ordering from Papa Pizzeria!
