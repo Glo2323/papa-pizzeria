@@ -31,20 +31,35 @@ public class HomeScreen {
         Thread.sleep(500);
     }
 
-    //!Asks the pizza questions and adds the pizza to the order
+    //!Asks if the user wants to build a pizza or pick a signature one, then adds it to the order
     public static void addPizza() {
-        //?Ask each question
-        int size = PizzaScreen.pizzaSize();
-        String crust = PizzaScreen.typeOfCrust();
-        Cheese cheese = PizzaScreen.cheese();
-        Sauce sauce = PizzaScreen.sauce();
-        List<Meat> meats = ToppingScreen.addSelectedMeat();
-        List<Topping> toppings = ToppingScreen.addSelectedToppings();
+        //*Ask how they want the pizza
+        Input.printMenu("How would you like your pizza?", "Build your own pizza", "Pick a signature pizza");
+        int type = Input.readChoice(1, 2);
 
-        //?Make the pizza
-        Pizza pizza = new Pizza(size, crust, meats, toppings, BigDecimal.ZERO);
-        pizza.setCheese(cheese);
-        pizza.setSauce(sauce);
+        Pizza pizza;
+        if (type == 2) {
+            //?Pick a signature pizza, then ask about changing it
+            pizza = SignatureScreen.chooseSignature();
+            System.out.println("Your pizza: " + pizza);
+            System.out.println("Would you like to customize it? (yes/no)");
+            if (Input.readYesNo()) {
+                CustomizeScreen.customize(pizza);
+            }
+        } else {
+            //?Build your own, asking each question
+            int size = PizzaScreen.pizzaSize();
+            String crust = PizzaScreen.typeOfCrust();
+            Cheese cheese = PizzaScreen.cheese();
+            Sauce sauce = PizzaScreen.sauce();
+            List<Meat> meats = ToppingScreen.addSelectedMeat();
+            List<Topping> toppings = ToppingScreen.addSelectedToppings();
+
+            //?Make the pizza
+            pizza = new Pizza(size, crust, meats, toppings, BigDecimal.ZERO);
+            pizza.setCheese(cheese);
+            pizza.setSauce(sauce);
+        }
 
         //?Add it to the order and show the prices
         order.addPizza(pizza);

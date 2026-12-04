@@ -82,20 +82,8 @@ public class Pizza {
 
     //!Works out the price of the pizza
     public BigDecimal getPrice() {
-        //?Start the meat price at zero
-        BigDecimal meatPrice = BigDecimal.ZERO;
-        if (meats != null) {
-            //?Add every meat
-            for (Meat meat : meats) {
-                if (size == 10) {
-                    meatPrice = meatPrice.add(meat.getBasePrice());
-                } else if (size == 12) {
-                    meatPrice = meatPrice.add(meat.getMiddlePrice());
-                } else if (size == 14) {
-                    meatPrice = meatPrice.add(meat.getLargePrice());
-                }
-            }
-        }
+        //?Price of all the meats
+        BigDecimal meatPrice = meatCost(meats);
 
         //?Cheese price, or 0 if there is no cheese
         BigDecimal cheesePrice = BigDecimal.ZERO;
@@ -138,6 +126,35 @@ public class Pizza {
     //!Adds a topping to the pizza
     public void addTopping(Topping topping) {
         toppings.add(topping);
+    }
+
+    //*Getting the meats
+    public List<Meat> getMeats() {
+        return meats;
+    }
+
+    //*Adding a meat
+    public void addMeat(Meat meat) {
+        meats.add(meat);
+    }
+
+    //!Adds up the price of a list of meats for this size
+    protected BigDecimal meatCost(List<Meat> list) {
+        //?Start at zero
+        BigDecimal total = BigDecimal.ZERO;
+        if (list != null) {
+            //?Add each meat
+            for (Meat meat : list) {
+                if (size == 10) {
+                    total = total.add(meat.getBasePrice());
+                } else if (size == 12) {
+                    total = total.add(meat.getMiddlePrice());
+                } else if (size == 14) {
+                    total = total.add(meat.getLargePrice());
+                }
+            }
+        }
+        return total;
     }
 
     //*Showing the whole pizza in one line

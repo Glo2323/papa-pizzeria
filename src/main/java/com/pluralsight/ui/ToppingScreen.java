@@ -10,7 +10,7 @@ import java.util.List;
 //!Asks for the meats and toppings on the pizza
 public class ToppingScreen {
     //?Meats, in menu order
-    private static final String[] MEATS = {"Chicken", "Bacon", "Steak", "Sausage", "Pepperoni"};
+    private static final String[] MEATS = {"Chicken", "Bacon", "Steak", "Sausage", "Pepperoni", "Ham"};
     //?Toppings, in menu order
     private static final String[] TOPPINGS = {"Jalapeno Peppers", "Onions", "Banana Peppers", "Diced Tomatoes",
             "Black Olives", "Mushrooms", "Pineapple", "Green Peppers", "Spinach"};
