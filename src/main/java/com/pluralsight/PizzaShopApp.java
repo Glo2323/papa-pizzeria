@@ -1,7 +1,6 @@
 package com.pluralsight;
 
 import com.pluralsight.ui.HomeScreen;
-import com.pluralsight.ui.PizzaScreen;
 
 //!Starts the app
 public class PizzaShopApp {
